@@ -28,7 +28,6 @@ export function GachaDashboard() {
         transition={{ duration: 0.4 }}
         className="relative overflow-hidden border-[3px] border-black bg-[#FFD83D] p-5 shadow-[6px_6px_0_#000] sm:p-7"
       >
-        {/* Manga screentone decoration */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.13]"
@@ -69,7 +68,6 @@ export function GachaDashboard() {
           </div>
         </div>
 
-        {/* Comic burst decoration */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-12 -right-8 h-40 w-40 rotate-12 opacity-20 sm:h-52 sm:w-52"
@@ -81,7 +79,7 @@ export function GachaDashboard() {
 
         <div className="absolute right-5 top-5 hidden rotate-6 border-[3px] border-black bg-white px-4 py-2 shadow-[4px_4px_0_#000] sm:block">
           <span className="font-display text-xl font-black uppercase italic text-black">
-            LET'S GO!
+            LET&apos;S GO!
           </span>
         </div>
       </motion.div>
@@ -102,6 +100,7 @@ export function GachaDashboard() {
             <h2 className="font-display text-lg font-black uppercase tracking-tight text-ink sm:text-xl">
               Gacha Machine
             </h2>
+
             <p className="font-body text-[10px] font-bold uppercase tracking-widest text-ink/50">
               Choose your service
             </p>
@@ -123,6 +122,7 @@ export function GachaDashboard() {
               <h2 className="font-display text-lg font-black uppercase tracking-tight text-ink sm:text-xl">
                 Active Numbers
               </h2>
+
               <p className="font-body text-[10px] font-bold uppercase tracking-widest text-ink/50">
                 Your latest gacha results
               </p>
