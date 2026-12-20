@@ -1,0 +1,56 @@
+// Buat koneksi dengan Neon: DATABASE_URL wajib memuat sslmode=require.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  ACTIVE
+  OTP_RECEIVED
+  EXPIRED
+  RELEASED
+  CANCELLED
+}
+
+enum AuthProvider {
+  GOOGLE
+  CREDENTIALS
+}
+
+model User {
+  id            String     @id @default(cuid())
+  name          String?
+  username      String     @unique
+  email         String     @unique
+  emailVerified DateTime?
+  passwordHash  String?
+  image         String?
+  provider      AuthProvider @default(CREDENTIALS)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  orders        Order[]
+}
+
+model Order {
+  id           String      @id @default(cuid())
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  service      String
+  country      String
+  number       String
+  status       OrderStatus @default(ACTIVE)
+  otpCode      String?
+  otpMessage   String?
+  otpReceivedAt DateTime?
+  expiresAt    DateTime
+  releasedAt   DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([userId, status])
+  @@index([number])
+}
